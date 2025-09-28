@@ -40,35 +40,7 @@ This project runs in a standard Python data stack.
 - Core packages used in the notebook:
   - pandas, numpy
   - matplotlib, seaborn
-  - (optional) geopandas/folium if you extend to geographic mapping
 
-Install the basics:
-
-```bash
-pip install jupyter pandas numpy matplotlib seaborn
-```
-
-If you plan to add mapping/geospatial analysis:
-
-```bash
-pip install geopandas folium shapely pyproj rtree
-```
-
-## Getting Started
-
-1. Create and activate a virtual environment (recommended):
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate  # Windows
-   ```
-2. Install dependencies (see above).
-3. Launch Jupyter and open the notebook:
-   ```bash
-   jupyter notebook
-   # or
-   jupyter lab
-   ```
-4. Open `notebook.ipynb` and run cells top-to-bottom.
 
 ## What the Notebook Covers
 
