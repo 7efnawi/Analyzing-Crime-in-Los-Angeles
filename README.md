@@ -1,78 +1,48 @@
 # Los Angeles Crime Analysis
 
-A data analysis project supporting the Los Angeles Police Department (LAPD) by exploring patterns in criminal activity across the city. The analysis focuses on identifying temporal, geographic, and demographic trends to inform resource allocation and policy decisions.
+Exploratory data analysis of Los Angeles crime records — when and where incidents happen, which crime types dominate, and who the victims are — to surface patterns relevant to resource allocation and policy.
 
 ![Los Angeles skyline](la_skyline.jpg)
 
-## Project Overview
+## Highlights
 
-- **Goal**: Explore and visualize crime patterns in Los Angeles to surface actionable insights.
-- **Approach**: Use exploratory data analysis (EDA) within a Jupyter notebook to clean data, engineer features, and visualize trends.
-- **Scope**: Single CSV dataset (`crimes.csv`) derived from LA Open Data, analyzed end-to-end in `notebook.ipynb`.
+- **Temporal trends** — incidents by year, month, day of week, and hour of day
+- **Geographic patterns** — breakdown by LAPD area / patrol division (`AREA NAME`)
+- **Crime types** — distribution across crime descriptions (`Crm Cd Desc`)
+- **Victim demographics** — age, sex, and descent breakdowns
+- **Feature engineering** — parsed dates, extracted year/month/day/hour, weekday/weekend flags, area groupings
+- **Visualizations** — line plots, histograms, bar charts, and heatmaps
 
 ## Dataset
 
-- **File**: `crimes.csv`
-- **Source**: Modified version of the public dataset from Los Angeles Open Data.
-- **Size**: ~27 MB
-- **Notable columns** (see full schema in `notebook.ipynb`):
-  - `DR_NO`: Division of Records number (unique incident identifier)
-  - `Date Rptd`: Report date (MM/DD/YYYY)
-  - `DATE OCC`: Occurrence date (MM/DD/YYYY)
-  - `TIME OCC`: Time of occurrence (24-hour)
-  - `AREA NAME`: LAPD geographic area / patrol division
-  - `Crm Cd Desc`: Crime description/category
-  - `Vict Age`, `Vict Sex`, `Vict Descent`: Victim demographics
+- **File:** `crimes.csv` (~27 MB), adapted from the public [Los Angeles Open Data](https://data.lacity.org/) crime dataset
+- **Key columns:** `DR_NO` (incident ID), `Date Rptd`, `DATE OCC`, `TIME OCC` (24-hour), `AREA NAME`, `Crm Cd Desc`, `Vict Age`, `Vict Sex`, `Vict Descent`
+
+## Tech Stack
+
+- **Python 3.9+** — Pandas, NumPy
+- **Visualization** — Matplotlib, Seaborn
+- **Jupyter Notebook** — narrative, visuals, and results in one place
+
+## How to Run
+
+```bash
+pip install pandas numpy matplotlib seaborn jupyter
+jupyter notebook notebook.ipynb
+```
+
+The notebook expects `crimes.csv` in the project root, next to `notebook.ipynb`. Run all cells to reproduce the cleaning, feature engineering, and charts.
 
 ## Repository Structure
 
-- `notebook.ipynb` — Main analysis notebook with narrative, visuals, and results
-- `crimes.csv` — Input dataset used by the notebook
-- `la_skyline.jpg` — Decorative image used in the notebook/README
-- `README.md` — Project documentation
+| File | Description |
+|------|-------------|
+| `notebook.ipynb` | Main analysis notebook |
+| `crimes.csv` | Input dataset |
+| `la_skyline.jpg` | Image used in the notebook/README |
 
-## Requirements
+## Possible Extensions
 
-This project runs in a standard Python data stack.
+Geospatial mapping (GeoPandas/Folium), forecasting for specific crime categories, or an interactive dashboard (e.g., Streamlit).
 
-- Python 3.9+
-- Jupyter (Notebook or Lab)
-- Core packages used in the notebook:
-  - pandas, numpy
-  - matplotlib, seaborn
-
-
-## What the Notebook Covers
-
-- **Data loading and preview** of `crimes.csv`
-- **Cleaning & preprocessing**: parsing dates, handling missing values, standardizing categories
-- **Feature engineering**: extracting year/month/day/hour, weekday/weekend flags, and simple area groupings
-- **Exploratory analysis**:
-  - Temporal trends (by year, month, day-of-week, hour)
-  - Crime type distributions (`Crm Cd Desc`)
-  - Demographic breakdowns (victim age/sex/descent)
-  - Geographic patterns by `AREA NAME`
-- **Visualization**: line plots, histograms, bar charts, heatmaps
-- (Optional) **Mapping** if geospatial extensions are added
-
-## Reproducibility Notes
-
-- The notebook assumes `crimes.csv` resides in the project root next to `notebook.ipynb`.
-- For large runs, set a random seed where applicable and document any filtering applied.
-- If you add a `requirements.txt` or `environment.yml`, update this README accordingly.
-
-## Potential Extensions
-
-- Add geospatial visualizations with `geopandas`/`folium`.
-- Build forecasting models for specific crime categories.
-- Construct a dashboard (e.g., Streamlit) to interactively explore trends.
-- Incorporate external data (weather, events, census) for richer context.
-
-## Attribution
-
-- Data adapted from the public dataset on Los Angeles Open Data.
-- Image credit: Los Angeles skyline (`la_skyline.jpg`).
-
-## License
-
-This repository is provided for educational and analytical purposes. If you plan to distribute or publish derived results, verify licensing for the original data source and include appropriate attribution.
+*Data adapted from Los Angeles Open Data; provided for educational and analytical purposes.*
